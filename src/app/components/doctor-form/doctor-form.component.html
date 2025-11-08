@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <!-- Card del formulario -->
+    <div class="card shadow">
+      <div class="card-header bg-success text-white">
+        <h4 class="card-title mb-0">
+          <i class="fas fa-user-md me-2"></i>
+          {{ isEdit ? 'Editar Doctor' : 'Nuevo Doctor' }}
+        </h4>
+      </div>
+      
+      <div class="card-body p-4">
+        <!-- Loading -->
+        <div *ngIf="loading && isEdit" class="text-center py-3">
+          <div class="spinner-border text-success" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando doctor...</p>
+        </div>
+
+        <!-- Error -->
+        <div *ngIf="error" class="alert alert-danger" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+        </div>
+
+        <!-- Formulario -->
+        <form *ngIf="!loading || !isEdit" (ngSubmit)="guardarDoctor()" #form="ngForm">
+          
+          <!-- Campo Nombre -->
+          <div class="mb-3">
+            <label for="nombre" class="form-label fw-semibold">
+              <i class="fas fa-user me-1 text-muted"></i>Nombre Completo
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="nombre"
+              name="nombre"
+              [(ngModel)]="doctor.nombre"
+              required
+              #nombre="ngModel"
+              placeholder="Ingrese el nombre completo del doctor"
+            >
+            <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="text-danger small mt-1">
+              <div *ngIf="nombre.errors?.['required']">El nombre es obligatorio</div>
+            </div>
+          </div>
+
+          <!-- Campo Especialidad -->
+          <div class="mb-4">
+            <label for="especialidad" class="form-label fw-semibold">
+              <i class="fas fa-stethoscope me-1 text-muted"></i>Especialidad
+            </label>
+            <select
+              class="form-select"
+              id="especialidad"
+              name="especialidad"
+              [(ngModel)]="doctor.especialidad"
+              required
+              #especialidad="ngModel"
+            >
+              <option value="" disabled selected>Seleccione una especialidad</option>
+              <option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</option>
+            </select>
+            <div *ngIf="especialidad.invalid && (especialidad.dirty || especialidad.touched)" class="text-danger small mt-1">
+              <div *ngIf="especialidad.errors?.['required']">La especialidad es obligatoria</div>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" (click)="volver()">
+              <i class="fas fa-times me-1"></i>Cancelar
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-success"
+              [disabled]="form.invalid || loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <i *ngIf="!loading" class="fas fa-save me-1"></i>
+              {{ isEdit ? 'Actualizar' : 'Guardar' }} Doctor
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0dcaf0;
+  box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+}
+
+.btn {
+  border-radius: 0.375rem;
+}
+
+.alert {
+  border-radius: 0.375rem;
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.text-warning a {
+  color: #ffc107;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.text-warning a:hover {
+  text-decoration: underline;
+}

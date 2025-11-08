@@ -1,0 +1,147 @@
+<div class="row justify-content-center">
+  <div class="col-md-10 col-lg-8">
+    <div class="card shadow">
+      <div class="card-header bg-info text-white">
+        <h4 class="card-title mb-0">
+          <i class="fas fa-calendar-plus me-2"></i>
+          {{ isEdit ? 'Editar Cita' : 'Nueva Cita' }}
+        </h4>
+      </div>
+      
+      <div class="card-body p-4">
+        <div *ngIf="loadingData" class="text-center py-5">
+          <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando datos...</p>
+        </div>
+
+        <div *ngIf="loading && isEdit" class="text-center py-3">
+          <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando cita...</p>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+        </div>
+
+        <form *ngIf="!loadingData && (!loading || !isEdit)" (ngSubmit)="guardarCita()" #form="ngForm">
+          
+          <div class="row">
+            <!-- Campo Fecha y Hora CORREGIDO -->
+            <div class="col-md-6 mb-3">
+              <label for="fechaHora" class="form-label fw-semibold">
+                <i class="fas fa-calendar me-1 text-muted"></i>Fecha y Hora
+              </label>
+              <input
+                type="datetime-local"
+                class="form-control"
+                id="fechaHora"
+                name="fechaHora"
+                [(ngModel)]="fechaHoraInput"
+                (ngModelChange)="onFechaHoraChange()"
+                required
+                #fechaHora="ngModel"
+              >
+              <div *ngIf="fechaHora.invalid && (fechaHora.dirty || fechaHora.touched)" class="text-danger small mt-1">
+                <div *ngIf="fechaHora.errors?.['required']">La fecha y hora son obligatorias</div>
+              </div>
+            </div>
+
+            <!-- Campo Motivo -->
+            <div class="col-md-6 mb-3">
+              <label for="motivo" class="form-label fw-semibold">
+                <i class="fas fa-file-medical me-1 text-muted"></i>Motivo
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="motivo"
+                name="motivo"
+                [(ngModel)]="cita.motivo"
+                required
+                #motivo="ngModel"
+                placeholder="Motivo de la consulta"
+              >
+              <div *ngIf="motivo.invalid && (motivo.dirty || motivo.touched)" class="text-danger small mt-1">
+                <div *ngIf="motivo.errors?.['required']">El motivo es obligatorio</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Campo Paciente -->
+            <div class="col-md-6 mb-3">
+              <label for="paciente" class="form-label fw-semibold">
+                <i class="fas fa-user me-1 text-muted"></i>Paciente
+              </label>
+              <select
+                class="form-select"
+                id="paciente"
+                name="paciente"
+                [(ngModel)]="cita.paciente.id"
+                required
+                #paciente="ngModel"
+              >
+                <option value="" disabled selected>Seleccione un paciente</option>
+                <option *ngFor="let paciente of pacientes" [value]="paciente.id">
+                  {{ paciente.nombre }} - {{ paciente.telefono }}
+                </option>
+              </select>
+              <div *ngIf="paciente.invalid && (paciente.dirty || paciente.touched)" class="text-danger small mt-1">
+                <div *ngIf="paciente.errors?.['required']">El paciente es obligatorio</div>
+              </div>
+              <div *ngIf="pacientes.length === 0" class="text-warning small mt-1">
+                No hay pacientes registrados. <a routerLink="/pacientes/nuevo">Crear paciente</a>
+              </div>
+            </div>
+
+            <!-- Campo Doctor -->
+            <div class="col-md-6 mb-4">
+              <label for="doctor" class="form-label fw-semibold">
+                <i class="fas fa-user-md me-1 text-muted"></i>Doctor
+              </label>
+              <select
+                class="form-select"
+                id="doctor"
+                name="doctor"
+                [(ngModel)]="cita.doctor.id"
+                required
+                #doctor="ngModel"
+              >
+                <option value="" disabled selected>Seleccione un doctor</option>
+                <option *ngFor="let doctor of doctores" [value]="doctor.id">
+                  {{ doctor.nombre }} - {{ doctor.especialidad }}
+                </option>
+              </select>
+              <div *ngIf="doctor.invalid && (doctor.dirty || doctor.touched)" class="text-danger small mt-1">
+                <div *ngIf="doctor.errors?.['required']">El doctor es obligatorio</div>
+              </div>
+              <div *ngIf="doctores.length === 0" class="text-warning small mt-1">
+                No hay doctores registrados. <a routerLink="/doctores/nuevo">Crear doctor</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" (click)="volver()">
+              <i class="fas fa-times me-1"></i>Cancelar
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-info text-white"
+              [disabled]="form.invalid || loading || pacientes.length === 0 || doctores.length === 0"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <i *ngIf="!loading" class="fas fa-save me-1"></i>
+              {{ isEdit ? 'Actualizar' : 'Guardar' }} Cita
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
